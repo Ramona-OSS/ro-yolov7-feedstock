@@ -1,0 +1,11 @@
+conda_build:
+  pkg_format: '2'
+conda_build_tool: rattler-build
+conda_forge_output_validation: false
+github:
+  branch_name: main
+  tooling_branch_name: main
+  user_or_org: ramona-oss
+provider:
+  linux_64: github_actions
+upload_on_branch: main

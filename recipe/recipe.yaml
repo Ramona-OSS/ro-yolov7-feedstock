@@ -1,0 +1,72 @@
+schema_version: 1
+
+context:
+  version: "0.9.0"
+
+package:
+  name: ro-yolov7
+  version: ${{ version }}
+
+source:
+  url: https://github.com/ramonaoptics/ro_yolov7/archive/refs/tags/${{ version }}.tar.gz
+  sha256: 490d4e64b2818ba97bb1b9b739e0cdc3aec1529e5b48fa3b5e98664acfff3025
+
+build:
+  # 0.9.0 build 0 was uploaded by hand
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - ro_yolov7_train = ro_yolov7.train:main
+      - ro_yolov7_convert_from_yolov7 = ro_yolov7.tools.convert_from_yolov7:main
+      - ro_yolov7_convert_pytorch_to_onnx = ro_yolov7.tools.convert_pytorch_to_onnx:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - matplotlib-base
+    - numpy >=2.0
+    - onnx
+    - onnxscript
+    - pillow >=10.1
+    - pytorch
+    - pyyaml
+    - requests
+    - scipy
+    - tifffile
+    - torchvision
+    - tqdm
+
+tests:
+  - python:
+      imports:
+        - ro_yolov7
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "3.15.*"
+  - script:
+      - ro_yolov7_train --help
+      - ro_yolov7_convert_from_yolov7 --help
+      - ro_yolov7_convert_pytorch_to_onnx --help
+  - package_contents:
+      site_packages:
+        - ro_yolov7/yolov7-tiny.pt
+        - ro_yolov7/cfg/training/yolov7-tiny.yaml
+        - ro_yolov7/data/hyp.scratch.tiny.yaml
+
+about:
+  homepage: https://github.com/ramonaoptics/ro_yolov7
+  repository: https://github.com/ramonaoptics/ro_yolov7
+  summary: Ramona Optics' fork of YOLOv7, a real-time object detector
+  license: GPL-3.0-only
+  license_file: LICENSE.md
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk
