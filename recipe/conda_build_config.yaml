@@ -1,0 +1,7 @@
+# requires-python in setup.py
+python_min:
+  - "3.10"
+channel_targets:
+  - ramonaoptics main
+channel_sources:
+  - conda-forge
